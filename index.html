@@ -7,15 +7,17 @@
 <style>
 :root{color-scheme:only light;--bg:#fff;--ink:#14110f;--soft:#575a66;--line:#dcdee6;--field:#e7f1fe;--end:#1d2bd8;--reform:#7d8bf2;--not:#e0620d;--rep:#c5ccd9;--link:#1d2bd8;--card:var(--field);--head:#10195e}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:60px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:flex-start;padding:0 max(20px,calc((100vw - 1160px)/2)) 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .ban{position:relative;height:clamp(190px,25vw,320px);overflow:hidden;background:linear-gradient(#cfe2fc,var(--field))}
-.ban img{position:absolute;top:0;right:max(0px,calc((100vw - 1400px)/2));width:min(71%,950px);height:100%;object-fit:cover;object-position:50% 72%;-webkit-mask-image:linear-gradient(90deg,#0000,#0002 9%,#0008 20%,#000 34%,#000 var(--e,100%),#0000 var(--f,200%));mask-image:linear-gradient(90deg,#0000,#0002 9%,#0008 20%,#000 34%,#000 var(--e,100%),#0000 var(--f,200%))}
+.ban img{position:absolute;top:0;right:max(0px,calc((100vw - 1400px)/2));width:min(62%,820px);height:100%;object-fit:cover;object-position:50% 80%}
 .ban b{position:absolute;z-index:1;left:max(20px,calc((100vw - 1160px)/2));top:50%;transform:translateY(-50%);color:var(--head);font:600 clamp(28px,4.2vw,50px)/1.08 Spectral,Georgia,serif;max-width:8em}
-@media(min-width:1400px){.ban{--e:86%;--f:100%}}
-nav{display:flex;flex-wrap:wrap;gap:0 24px}
-nav a{display:flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:4px solid transparent}nav a:hover{border-color:var(--line)}nav a[aria-current]{border-color:var(--end);color:var(--link)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #cfdcee;padding:0 max(20px,calc((100vw - 1160px)/2))}
+nav{display:flex;gap:4px;margin:0 -24px -1px}
+nav a{display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 24px;border:solid #0000;border-width:3px 1px 0;color:var(--soft);font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap;transition:color .15s,background .15s}
+nav a:hover{color:var(--head);background:#f4f8fe}
+nav a[aria-current]{color:var(--head);background:var(--field);border-color:var(--end) #cfdcee #0000}
+nav a:focus-visible{outline-offset:-3px}
 [data-view][hidden]{display:none}
 .about{background:var(--field)}.about p{font-size:18px}
 .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:30px}.names strong{display:block;color:var(--c);font:600 48px/1 Spectral,Georgia,serif}
@@ -35,7 +37,7 @@ p{margin:12px 0 0;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
 .key b{font-variant-numeric:tabular-nums}
 .dot{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
 .dot.open{background:none;border:3px solid var(--c)}
-.cards{columns:3 300px;column-gap:16px;margin:32px 0 -16px}.cards article{break-inside:avoid;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:32px}
 .cards article,.names>div{background:var(--card);padding:22px 24px 26px;border-radius:4px}
 .tag{display:flex;gap:8px;align-items:center;font-weight:500;margin-top:6px}
 .rows{margin-top:30px;display:grid;gap:22px}
@@ -67,8 +69,9 @@ dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px 28p
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:7px 11px;border-radius:4px;font-size:14px;line-height:1.35;max-width:240px}
 @media(max-width:820px){section,header,footer{padding-block:40px}.hero,.split{grid-template-columns:minmax(0,1fr)}.hero{padding:0}.say{padding:32px 20px 36px}.show{padding:28px 20px 36px}#map{justify-self:start}.row{grid-template-columns:minmax(0,1fr)}
 .list summary{grid-template-columns:minmax(0,1fr) 20px}.list summary>*{grid-column:1}.list summary::after{grid-column:2;grid-row:1}}
-@media(max-width:560px){.ban{height:auto;display:flex;flex-direction:column-reverse}.ban b{position:static;transform:none;max-width:none;font-size:25px;padding:14px 20px 12px}.ban img{position:static;width:100%;height:46vw;-webkit-mask-image:none;mask-image:none}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:700px){.ban{height:auto;display:flex;flex-direction:column-reverse}.ban b{position:static;transform:none;max-width:none;font-size:25px;padding:14px 20px 12px}.ban img{position:static;width:100%;height:46vw}}
+@media(max-width:560px){.top{padding:0}nav{margin:0 0 -1px;gap:0}nav a{flex:1 1 auto;padding:0 10px;font-size:16px;min-height:52px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a{transition:none}}
 </style></head><body>
 <div class="ban"><img src="capitol-day.jpg" alt="The east front of the U.S. Capitol on a sunny day"><b>Filibuster Position Tracker</b></div>
 <div class="top"><nav aria-label="Pages"><a href="#filibuster">Filibuster</a><a href="#minimum-wage">Minimum wage</a><a href="#about">About</a></nav></div>
@@ -141,7 +144,7 @@ $('hall').onpointermove=e=>{const s=D[e.target.dataset?.i];s?show(`<b>${esc(s.na
 const go=t=>{for(const i of 'gce')$(i).value='';$('q').value=t;draw();tip.hidden=true;const o=$('list').querySelectorAll('details');o.forEach(d=>d.open=true);$('all').scrollIntoView()};
 $('hall').onclick=e=>{const s=D[e.target.dataset?.i];if(s)go(s.name)};
 $('hh').textContent=`${cap(num(N.length))} senators not yet on board`;
-$('hold').innerHTML=N.map(s=>`<article><h3>${esc(s.name)}</h3><div class="soft">${pt(s)}${s.incoming?', new in January':''}</div><div class="tag">${dot(s)}${label(s)}</div><p>${words(s.statement)}</p></article>`).join('');
+$('hold').innerHTML=N.map(s=>`<article><h3>${esc(s.name)}</h3><div class="soft small">${s.party==='I'?'Independent, ':''}${ST[s.state]}${s.incoming?' (new in January)':''}</div><div class="tag">${dot(s)}${label(s)}</div><p>${words(s.statement)}</p></article>`).join('');
 const rowsOf=(L,col)=>{const m=Math.max(...L.map(l=>l[2].length));return L.filter(l=>l[2].length).map(l=>`<div class="row"><div><strong>${l[0]}</strong><span class="small soft">${l[1]}</span></div><div><div class="bar"><i style="width:${l[2].length/m*88}%;--c:var(--${l[3]||col})"></i>${l[2].length}</div><p>${l[2].map(s=>esc(s.name)).join(', ')}</p></div></div>`).join('')};
 $('ch').textContent=`The ${yes} supporters want different changes`;
 $('change').innerHTML=rowsOf(CH.map(c=>[c[1],c[2],D.filter(s=>grp(s)!=='not'&&s.change===c[0]),c[0].startsWith('Abolish')?'end':'reform']));
